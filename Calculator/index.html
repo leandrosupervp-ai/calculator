@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Calculadora</title>
+</head>
+
+<body style="background:black; color:white; text-align: center;">
+
+    
+    <h1>Calculadora</h1>
+
+ 
+    <input type="number" id="n1" placeholder="Digite o primeiro número">
+    <br><br>
+
+    <input type="number" id="n2" placeholder="Digite o segundo número">
+    <br><br>
+
+    <select id="op">
+      <option value="+">+</option>
+      <option value="-">-</option>
+      <option value="*">*</option>
+      <option value="/">/</option>
+    </select>
+
+    <br><br>
+
+    <button onclick="calcular()">Calcular</button>
+    <button onclick="limpar()">Limpar</button>
+
+    <br><br>
+
+    <input type="number" id="res" placeholder="Resultado">
+
+  <script>
+    function calcular() {
+
+      let n1 = (document.getElementById("n1").value);
+      let n2 = (document.getElementById("n2").value);
+      let op = document.getElementById("op").value;
+
+      if (n1 === "" || n2 === "") {
+        alert('Digite dois números');
+      }
+
+      n1 = Number(n1)
+      n2 = Number(n2)
+
+      let r;
+
+      switch(op) {
+        case "+":
+          r = n1+n2;
+          break;
+        case "-":
+          r = n1-n2;
+          break;
+        case "*":
+          r = n1*n2;
+          ;break
+        case "/":
+          r = n1/n2
+      }
+
+      document.getElementById("res").value = r;
+    }
+
+    function limpar() {
+        document.getElementById("n1").value = "";
+        document.getElementById("n2").value = "";
+        document.getElementById("res").value = "";
+    }
+  </script>
+
+</body>
+</html>
